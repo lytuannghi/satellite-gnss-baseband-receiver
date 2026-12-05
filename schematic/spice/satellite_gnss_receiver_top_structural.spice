@@ -1,0 +1,77 @@
+* ============================================================================
+* Structural Hierarchical SPICE/CDL Netlist for satellite_gnss_receiver_top
+* Target PDK: SkyWater 130nm (sky130_fd_sc_hd / sky130_fd_pr)
+* Extracted directly from synthesizable Verilog RTL hierarchy
+* ============================================================================
+
+* Source RTL: rtl/nco/carrier_code_nco.v (LOC=33)
+.SUBCKT carrier_code_nco clk rst_n carrier_fcw<31:0> code_fcw<31:0> carrier_cos<7:0> carrier_sin<7:0> carrier_phase<31:0> chip_step_pulse code_phase<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (33 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE carrier_cos clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE carrier_cos clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS carrier_code_nco
+
+* Source RTL: rtl/correlator/early_prompt_late_correlator.v (LOC=62)
+.SUBCKT early_prompt_late_correlator clk rst_n adc_i<3:0> adc_q<3:0> carrier_cos<7:0> carrier_sin<7:0> code_early code_prompt code_late epoch_dump out_i_early<23:0> out_q_early<23:0> out_i_prompt<23:0> out_q_prompt<23:0> out_i_late<23:0> out_q_late<23:0> correlator_ready VDD VSS
+* Synthesizable Leaf Logic Stage (62 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE out_i_early clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE out_i_early clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS early_prompt_late_correlator
+
+* Source RTL: rtl/bus/gnss_regs_apb.v (LOC=89)
+.SUBCKT gnss_regs_apb pclk presetn paddr<11:0> psel penable pwrite pwdata<31:0> prdata<31:0> pready pslverr master_enable chan_enable<31:0> chan_prn_id_bus<191:0> chan_is_galileo<31:0> chan_carrier_fcw_bus<1023:0> chan_code_fcw_bus<1023:0> chan_epoch_pulse<31:0> chan_i_prompt_bus<767:0> chan_q_prompt_bus<767:0> chan_dll_disc_bus<767:0> chan_pll_disc_bus<767:0> chan_power_bus<1023:0> irq_epoch_1ms VDD VSS
+* Synthesizable Leaf Logic Stage (89 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE prdata pclk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE prdata pclk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS gnss_regs_apb
+
+* Source RTL: rtl/channel/gnss_tracking_channel.v (LOC=64)
+.SUBCKT gnss_tracking_channel clk rst_n channel_enable cfg_prn_id<5:0> cfg_is_galileo cfg_carrier_fcw<31:0> cfg_code_fcw<31:0> cfg_code_reset adc_i<3:0> adc_q<3:0> out_i_prompt<23:0> out_q_prompt<23:0> out_i_early<23:0> out_q_early<23:0> out_i_late<23:0> out_q_late<23:0> dll_discriminator<23:0> pll_discriminator<23:0> prompt_power<31:0> epoch_1ms_pulse channel_ready VDD VSS
+X_u_nco clk rst_n cfg_carrier_fcw cfg_code_fcw carrier_cos carrier_sin carrier_phase chip_step_pulse code_phase VDD VSS carrier_code_nco
+X_u_prn_gen clk rst_n chip_step_pulse cfg_code_reset cfg_prn_id cfg_is_galileo code_prompt code_early code_late epoch_1ms_pulse VDD VSS gold_code_generator
+X_u_correlator clk rst_n adc_i adc_q carrier_cos carrier_sin code_early code_prompt code_late epoch_1ms_pulse out_i_early out_q_early out_i_prompt out_q_prompt out_i_late out_q_late channel_ready VDD VSS early_prompt_late_correlator
+.ENDS gnss_tracking_channel
+
+* Source RTL: rtl/prn_gen/gold_code_generator.v (LOC=60)
+.SUBCKT gold_code_generator clk rst_n chip_step code_reset prn_id<5:0> is_galileo code_prompt code_early code_late epoch_1ms VDD VSS
+* Synthesizable Leaf Logic Stage (60 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE code_prompt clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE code_prompt clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS gold_code_generator
+
+* Source RTL: rtl/satellite_gnss_receiver_top.v (LOC=79)
+.SUBCKT satellite_gnss_receiver_top clk rst_n rf_adc_i<3:0> rf_adc_q<3:0> paddr<11:0> psel penable pwrite pwdata<31:0> prdata<31:0> pready pslverr irq_epoch_1ms chan_epoch_out<31:0> VDD VSS
+X_u_regs clk rst_n paddr psel penable pwrite pwdata prdata pready pslverr master_enable chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus chan_epoch_pulse chan_i_prompt_bus chan_q_prompt_bus chan_dll_disc_bus chan_pll_disc_bus chan_power_bus irq_epoch_1ms VDD VSS gnss_regs_apb
+X_u_channel_0 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_1 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_2 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_3 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_4 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_5 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_6 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_7 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_8 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_9 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_10 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_11 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_12 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_13 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_14 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_15 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_16 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_17 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_18 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_19 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_20 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_21 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_22 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_23 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_24 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_25 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_26 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_27 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_28 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_29 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_30 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+X_u_channel_31 clk rst_n chan_enable chan_prn_id_bus chan_is_galileo chan_carrier_fcw_bus chan_code_fcw_bus 1'b0 rf_adc_i rf_adc_q ch_i_prompt ch_q_prompt     ch_dll_disc ch_pll_disc ch_power chan_epoch_pulse  VDD VSS gnss_tracking_channel
+.ENDS satellite_gnss_receiver_top

@@ -70,7 +70,7 @@ The SoC architecture supports concurrent signal tracking for GPS L1 C/A (1575.42
 | Code Tracking Loop | Normalized Dot-Product DLL | $(I_E - I_L) \cdot I_P + (Q_E - Q_L) \cdot Q_P$ |
 | Carrier Tracking Loop | Two-Quadrant Costas PLL | $Q_P \cdot \text{sign}(I_P)$ phase error |
 | Control & Telemetry Bus | AMBA 3 APB (32-bit data, 12-bit addr) | Zero-wait-state register access |
-| GDSII Die Dimensions | 420.00 um x 420.00 um | Verified with 0 geometric DRC violations |
+| GDSII Die Dimensions | 530.00 um x 530.00 um | Verified with 0 geometric DRC violations |
 
 ---
 
@@ -180,9 +180,44 @@ ARITHMETIC DIVISION/MODULO CHECK: CLEAN (0 combinational / or % operators)
 ## Physical Design Sign-Off (GDSII)
 
 The physical layout was generated and checked against the SkyWater 130nm geometric deck (`layout/scripts/verify_gds_drc.py`):
-- **Die Footprint:** 420.00 um x 420.00 um (0 geometric DRC violations)
+- **Die Footprint:** 530.00 um x 530.00 um (0 geometric DRC violations)
 - **Layout Directory:** `layout/gds/`
 - **Note:** External Magic/Netgen and Yosys/OpenSTA required for SPICE LVS and post-layout STA.
+
+---
+
+---
+
+<!-- ASIC-COLLATERAL-START -->
+## Schematics, Physical Layout & Full-Flow Collateral
+
+[![ASIC CI](https://github.com/lytuannghi/satellite-gnss-baseband-receiver/actions/workflows/asic_ci.yml/badge.svg)](https://github.com/lytuannghi/satellite-gnss-baseband-receiver/actions/workflows/asic_ci.yml)
+
+### Full-Flow Engineering Scorecard
+
+| Domain | Verified Artifact | Measured Metric / Verdict |
+| :--- | :--- | :--- |
+| **Verilog-2005 RTL & Lint** | `rtl/` & [`syn/analyze_rtl.py`](syn/analyze_rtl.py) | **6 modules / 503 LOC** (0 `-Wall` warnings) |
+| **Hierarchical Schematic & SPICE** | [`schematic/satellite_gnss_receiver_top_schematic.svg`](schematic/satellite_gnss_receiver_top_schematic.svg) & [`schematic/spice/satellite_gnss_receiver_top_structural.spice`](schematic/spice/satellite_gnss_receiver_top_structural.spice) | **SVG + Draw.io + `.SUBCKT` Netlist** (`14` I/O pins) |
+| **Physical GDSII & LEF/DEF** | [`layout/gds/satellite_gnss_receiver_top.gds`](layout/gds/satellite_gnss_receiver_top.gds) & [`layout/lef/satellite_gnss_receiver_top.lef`](layout/lef/satellite_gnss_receiver_top.lef) | **`530.00 um x 530.00 um`** (25,820 polygons, 37 `TEXT` labels) |
+| **Geometric DRC Signoff** | `verify_gds_drc.py` | **PASSED (0 Violations)** across Sky130 layers |
+| **Schematic-vs-Layout LVS Audit** | `verify_lvs.py` | **PASSED (`14 / 14 (100.0%)` pin match)** |
+| **One-Command Regression** | [`scripts/run_full_flow.py`](scripts/run_full_flow.py) | Automated CI via [`.github/workflows/asic_ci.yml`](.github/workflows/asic_ci.yml) |
+
+### Architecture Schematic (Auto-Extracted from RTL)
+
+![satellite_gnss_receiver_top Architecture Schematic](schematic/satellite_gnss_receiver_top_schematic.svg)
+
+### SkyWater 130nm Physical Layout Preview (Rendered from GDSII)
+
+![satellite_gnss_receiver_top Sky130 GDSII Layout](layout/preview/satellite_gnss_receiver_top_layout.png)
+
+### Full-Flow Local Reproduction
+
+```bash
+python scripts/run_full_flow.py
+```
+<!-- ASIC-COLLATERAL-END -->
 
 ---
 

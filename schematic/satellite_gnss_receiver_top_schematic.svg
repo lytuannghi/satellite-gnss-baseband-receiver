@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 610" width="1320" height="610" style="background:#090d16; font-family:'Consolas','Courier New',monospace;">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#131c2e" stroke-width="0.8"/>
+    </pattern>
+    <marker id="arr_CLK_RST" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr_BUS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr_IO_DATA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr_STATUS_IRQ" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arr_NET" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1320" height="610" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1288" height="578" rx="10" fill="#0d1321" fill-opacity="0.92" stroke="#1e293b" stroke-width="2"/>
+  <rect x="28" y="26" width="1264" height="74" rx="6" fill="#111a2e" stroke="#25334d" stroke-width="1.5"/>
+  <text x="46" y="54" fill="#38bdf8" font-size="18" font-weight="bold">RTL SCHEMATIC: satellite_gnss_receiver_top</text>
+  <text x="46" y="79" fill="#94a3b8" font-size="12">satellite-gnss-baseband-receiver | Source: rtl/satellite_gnss_receiver_top.v | Instances: 2 (33 total) | Ports: 9 in / 5 out | Params: CHANNELS=32</text>
+  <rect x="220" y="114" width="880" height="396" rx="8" fill="#0b101b" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="232" y="132" fill="#64748b" font-size="11" font-weight="bold">MODULE BOUNDARY: satellite_gnss_receiver_top</text>
+  <path d="M 515 302 L 537 302 L 537 302 L 826 302" fill="none" stroke="#60a5fa" stroke-opacity="0.85" stroke-width="2.4" marker-end="url(#arr_NET)"/>
+  <rect x="620" y="287" width="104" height="14" rx="3" fill="#090d16" fill-opacity="0.85"/>
+  <text x="672" y="297" fill="#93c5fd" font-size="9" text-anchor="middle">6x (chan_carrier..</text>
+  <rect x="34" y="153" width="172" height="22" rx="4" fill="#78350f" fill-opacity="0.45" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="198" y="168" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="end">clk</text>
+  <line x1="206" y1="164" x2="220" y2="164" stroke="#fbbf24" stroke-width="1.4"/>
+  <circle cx="220" cy="164" r="3.2" fill="#fbbf24"/>
+  <path d="M 220 164 L 238 164 L 238 300 L 297 300" fill="none" stroke="#fbbf24" stroke-opacity="0.65" stroke-width="1.1" marker-end="url(#arr_CLK_RST)"/>
+  <path d="M 220 164 L 234 164 L 234 138 L 816 138 L 816 300 L 827 300" fill="none" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.0" marker-end="url(#arr_CLK_RST)"/>
+  <rect x="34" y="192" width="172" height="22" rx="4" fill="#78350f" fill-opacity="0.45" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="198" y="207" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="end">rst_n</text>
+  <line x1="206" y1="203" x2="220" y2="203" stroke="#fbbf24" stroke-width="1.4"/>
+  <circle cx="220" cy="203" r="3.2" fill="#fbbf24"/>
+  <path d="M 220 203 L 246 203 L 246 314 L 297 314" fill="none" stroke="#fbbf24" stroke-opacity="0.65" stroke-width="1.1" marker-end="url(#arr_CLK_RST)"/>
+  <path d="M 220 203 L 240 203 L 240 142 L 811 142 L 811 314 L 827 314" fill="none" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.0" marker-end="url(#arr_CLK_RST)"/>
+  <rect x="34" y="231" width="172" height="22" rx="4" fill="#064e3b" fill-opacity="0.45" stroke="#34d399" stroke-width="1.2"/>
+  <text x="198" y="246" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="end">rf_adc_i[4]</text>
+  <line x1="206" y1="242" x2="220" y2="242" stroke="#34d399" stroke-width="2.2"/>
+  <line x1="210" y1="246" x2="216" y2="238" stroke="#34d399" stroke-width="1.3"/>
+  <circle cx="220" cy="242" r="3.2" fill="#34d399"/>
+  <path d="M 220 242 L 246 242 L 246 146 L 806 146 L 806 328 L 827 328" fill="none" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.0" marker-end="url(#arr_IO_DATA)"/>
+  <rect x="34" y="270" width="172" height="22" rx="4" fill="#064e3b" fill-opacity="0.45" stroke="#34d399" stroke-width="1.2"/>
+  <text x="198" y="285" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="end">rf_adc_q[4]</text>
+  <line x1="206" y1="281" x2="220" y2="281" stroke="#34d399" stroke-width="2.2"/>
+  <line x1="210" y1="285" x2="216" y2="277" stroke="#34d399" stroke-width="1.3"/>
+  <circle cx="220" cy="281" r="3.2" fill="#34d399"/>
+  <path d="M 220 281 L 252 281 L 252 150 L 801 150 L 801 342 L 827 342" fill="none" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.0" marker-end="url(#arr_IO_DATA)"/>
+  <rect x="34" y="309" width="172" height="22" rx="4" fill="#0c4a6e" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="198" y="324" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="end">paddr[12]</text>
+  <line x1="206" y1="320" x2="220" y2="320" stroke="#38bdf8" stroke-width="2.2"/>
+  <line x1="210" y1="324" x2="216" y2="316" stroke="#38bdf8" stroke-width="1.3"/>
+  <circle cx="220" cy="320" r="3.2" fill="#38bdf8"/>
+  <path d="M 220 320 L 270 320 L 270 300 L 297 300" fill="none" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.5" marker-end="url(#arr_BUS)"/>
+  <rect x="34" y="347" width="172" height="22" rx="4" fill="#0c4a6e" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="198" y="362" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="end">psel</text>
+  <line x1="206" y1="358" x2="220" y2="358" stroke="#38bdf8" stroke-width="1.4"/>
+  <circle cx="220" cy="358" r="3.2" fill="#38bdf8"/>
+  <path d="M 220 358 L 278 358 L 278 314 L 297 314" fill="none" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.1" marker-end="url(#arr_BUS)"/>
+  <rect x="34" y="386" width="172" height="22" rx="4" fill="#0c4a6e" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="198" y="401" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="end">penable</text>
+  <line x1="206" y1="397" x2="220" y2="397" stroke="#38bdf8" stroke-width="1.4"/>
+  <circle cx="220" cy="397" r="3.2" fill="#38bdf8"/>
+  <path d="M 220 397 L 238 397 L 238 328 L 297 328" fill="none" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.1" marker-end="url(#arr_BUS)"/>
+  <rect x="34" y="425" width="172" height="22" rx="4" fill="#0c4a6e" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="198" y="440" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="end">pwrite</text>
+  <line x1="206" y1="436" x2="220" y2="436" stroke="#38bdf8" stroke-width="1.4"/>
+  <circle cx="220" cy="436" r="3.2" fill="#38bdf8"/>
+  <path d="M 220 436 L 246 436 L 246 342 L 297 342" fill="none" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.1" marker-end="url(#arr_BUS)"/>
+  <rect x="34" y="464" width="172" height="22" rx="4" fill="#0c4a6e" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="198" y="479" fill="#e2e8f0" font-size="10.5" font-weight="bold" text-anchor="end">pwdata[32]</text>
+  <line x1="206" y1="475" x2="220" y2="475" stroke="#38bdf8" stroke-width="2.2"/>
+  <line x1="210" y1="479" x2="216" y2="471" stroke="#38bdf8" stroke-width="1.3"/>
+  <circle cx="220" cy="475" r="3.2" fill="#38bdf8"/>
+  <path d="M 220 475 L 254 475 L 254 300 L 297 300" fill="none" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.5" marker-end="url(#arr_BUS)"/>
+  <rect x="1114" y="169" width="172" height="22" rx="4" fill="#0c4a6e" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="1122" y="184" fill="#e2e8f0" font-size="10.5" font-weight="bold">prdata[32]</text>
+  <line x1="1100" y1="180" x2="1114" y2="180" stroke="#38bdf8" stroke-width="2.2"/>
+  <line x1="1104" y1="184" x2="1110" y2="176" stroke="#38bdf8" stroke-width="1.3"/>
+  <circle cx="1100" cy="180" r="3.2" fill="#38bdf8"/>
+  <path d="M 515 302 L 1082 302 L 1082 180 L 1096 180" fill="none" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.5" marker-end="url(#arr_BUS)"/>
+  <rect x="1114" y="239" width="172" height="22" rx="4" fill="#0c4a6e" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="1122" y="254" fill="#e2e8f0" font-size="10.5" font-weight="bold">pready</text>
+  <line x1="1100" y1="250" x2="1114" y2="250" stroke="#38bdf8" stroke-width="1.4"/>
+  <circle cx="1100" cy="250" r="3.2" fill="#38bdf8"/>
+  <path d="M 515 316 L 1074 316 L 1074 250 L 1096 250" fill="none" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.1" marker-end="url(#arr_BUS)"/>
+  <rect x="1114" y="309" width="172" height="22" rx="4" fill="#0c4a6e" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="1122" y="324" fill="#e2e8f0" font-size="10.5" font-weight="bold">pslverr</text>
+  <line x1="1100" y1="320" x2="1114" y2="320" stroke="#38bdf8" stroke-width="1.4"/>
+  <circle cx="1100" cy="320" r="3.2" fill="#38bdf8"/>
+  <path d="M 515 330 L 1066 330 L 1066 320 L 1096 320" fill="none" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.1" marker-end="url(#arr_BUS)"/>
+  <rect x="1114" y="379" width="172" height="22" rx="4" fill="#4c1d95" fill-opacity="0.45" stroke="#c084fc" stroke-width="1.2"/>
+  <text x="1122" y="394" fill="#e2e8f0" font-size="10.5" font-weight="bold">irq_epoch_1ms</text>
+  <line x1="1100" y1="390" x2="1114" y2="390" stroke="#c084fc" stroke-width="1.4"/>
+  <circle cx="1100" cy="390" r="3.2" fill="#c084fc"/>
+  <path d="M 515 344 L 1058 344 L 1058 390 L 1096 390" fill="none" stroke="#c084fc" stroke-opacity="0.65" stroke-width="1.1" marker-end="url(#arr_STATUS_IRQ)"/>
+  <rect x="1114" y="449" width="172" height="22" rx="4" fill="#4c1d95" fill-opacity="0.45" stroke="#c084fc" stroke-width="1.2"/>
+  <text x="1122" y="464" fill="#e2e8f0" font-size="10.5" font-weight="bold">chan_epoch_out[32]</text>
+  <line x1="1100" y1="460" x2="1114" y2="460" stroke="#c084fc" stroke-width="2.2"/>
+  <line x1="1104" y1="464" x2="1110" y2="456" stroke="#c084fc" stroke-width="1.3"/>
+  <circle cx="1100" cy="460" r="3.2" fill="#c084fc"/>
+  <line x1="1058" y1="460" x2="1096" y2="460" stroke="#c084fc" stroke-opacity="0.55" stroke-width="1.2" marker-end="url(#arr_STATUS_IRQ)"/>
+  <rect x="300" y="272" width="215" height="96" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="300" y="272" width="215" height="24" rx="7" fill="#38bdf8" fill-opacity="0.18"/>
+  <text x="407" y="288" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">u_regs</text>
+  <text x="407" y="314" fill="#f8fafc" font-size="11.5" text-anchor="middle">gnss_regs_apb</text>
+  <text x="407" y="333" fill="#94a3b8" font-size="10" text-anchor="middle">23 ports bound</text>
+  <text x="407" y="350" fill="#64748b" font-size="9.5" text-anchor="middle">pclk, presetn, paddr</text>
+  <rect x="830" y="272" width="215" height="96" rx="7" fill="#161224" stroke="#c084fc" stroke-width="1.8"/>
+  <rect x="830" y="272" width="215" height="24" rx="7" fill="#c084fc" fill-opacity="0.18"/>
+  <text x="937" y="288" fill="#c084fc" font-size="12" font-weight="bold" text-anchor="middle">u_channel x32</text>
+  <text x="937" y="314" fill="#f8fafc" font-size="11.5" text-anchor="middle">gnss_tracking_channel</text>
+  <text x="937" y="333" fill="#94a3b8" font-size="10" text-anchor="middle">21 ports bound</text>
+  <text x="937" y="350" fill="#64748b" font-size="9.5" text-anchor="middle">clk, rst_n, channel_enable</text>
+  <rect x="28" y="550" width="1264" height="32" rx="5" fill="#111a2e" stroke="#1e293b"/>
+  <line x1="48" y1="566" x2="72" y2="566" stroke="#fbbf24" stroke-width="3"/>
+  <text x="80" y="570" fill="#cbd5e1" font-size="11">Clock / Reset</text>
+  <line x1="268" y1="566" x2="292" y2="566" stroke="#38bdf8" stroke-width="3"/>
+  <text x="300" y="570" fill="#cbd5e1" font-size="11">Host Bus (APB/AXI)</text>
+  <line x1="488" y1="566" x2="512" y2="566" stroke="#34d399" stroke-width="3"/>
+  <text x="520" y="570" fill="#cbd5e1" font-size="11">Datapath / PHY I/O</text>
+  <line x1="708" y1="566" x2="732" y2="566" stroke="#c084fc" stroke-width="3"/>
+  <text x="740" y="570" fill="#cbd5e1" font-size="11">Interrupt / Status</text>
+  <text x="1272" y="570" fill="#64748b" font-size="11" text-anchor="end">SkyWater 130nm ASIC Schematic Flow</text>
+</svg>
